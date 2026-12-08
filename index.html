@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Devansh Weds Kavya &middot; Rose Garden Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Noto+Serif+Gujarati:wght@500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Rasa:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=block"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Noto+Serif+Gujarati:wght@500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Rasa:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=block"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      var r = 0, f, p, m, s, o, ring, dots, t0 = Date.now(), M = ["Preparing flowers &amp; music", "Loading photos", "Getting the animation ready", "Almost ready"];
+      var CIRC = 289.03;
+      function draw() {
+        f = f || document.getElementById("akfill");
+        p = p || document.getElementById("akpct");
+        m = m || document.getElementById("akmsg");
+        ring = ring || document.getElementById("akring");
+        dots = dots || document.querySelectorAll(".ak-steps i");
+        if (!f) return;
+        var c = (1 - Math.exp(-(Date.now() - t0) / 2600)) * 92, v = r >= 100 ? 100 : Math.max(r, c);
+        var pct = Math.round(v);
+        f.style.width = v + "%";
+        p.innerHTML = pct + "<small>%</small>";
+        if (ring) ring.style.strokeDashoffset = (CIRC * (1 - v / 100)).toFixed(2);
+        var step = Math.min(3, Math.floor(v / 25));
+        if (dots && dots.length) {
+          for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", v >= 100 || i <= step);
+        }
+        m.innerHTML = v >= 100 ? "Ready" : M[step];
+      }
+      var iv = setInterval(draw, 80);
+      window.__akp = function (x) { r = Math.max(r, Math.min(99, x * 99)); draw(); };
+      window.__akdone = function () {
+        if (r >= 100) return;
+        r = 100;
+        draw();
+        clearInterval(iv);
+        setTimeout(function () {
+          o = o || document.getElementById("akload");
+          if (o) {
+            o.classList.add("out");
+            setTimeout(function () { o.remove(); }, 700);
+          }
+        }, 420);
+      };
+      setTimeout(function () { window.__akdone(); }, 12000);
+      document.addEventListener("pointermove", function (e) {
+        o = o || document.getElementById("akload");
+        if (!o || o.classList.contains("out")) return;
+        o.style.setProperty("--mx", ((e.clientX / window.innerWidth) * 100).toFixed(1) + "%");
+        o.style.setProperty("--my", ((e.clientY / window.innerHeight) * 100).toFixed(1) + "%");
+      }, { passive: true });
+      document.addEventListener("pointerdown", function (e) {
+        o = o || document.getElementById("akload");
+        if (!o || o.classList.contains("out")) return;
+        s = s || document.getElementById("aksub");
+        if (s) s.textContent = "Blessings & petals sprinkled \u2726";
+        for (var i = 0; i < 6; i++) {
+          var sp = document.createElement("span");
+          sp.className = "ak-sp";
+          var ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
+          var dist = 26 + Math.random() * 28;
+          sp.style.left = e.clientX + "px";
+          sp.style.top = e.clientY + "px";
+          sp.style.setProperty("--tx", (Math.cos(ang) * dist).toFixed(1) + "px");
+          sp.style.setProperty("--ty", (Math.sin(ang) * dist).toFixed(1) + "px");
+          o.appendChild(sp);
+          setTimeout(function (el) { el.remove(); }, 700, sp);
+        }
+      }, { passive: true });
+    })();
+  </script>
+</head>
+<body>
+  <div id="akload" role="status" aria-live="polite">
+    <div class="ak-in">
+      <div class="ak-dial" aria-hidden="true">
+        <svg class="ak-dial-svg" viewBox="0 0 108 108">
+          <defs>
+            <linearGradient id="akg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d4a862"/>
+              <stop offset="50%" stop-color="#8a1f3d"/>
+              <stop offset="100%" stop-color="#d4a862"/>
+            </linearGradient>
+          </defs>
+          <circle class="ak-trk" cx="54" cy="54" r="46" />
+          <circle class="ak-orb" cx="54" cy="54" r="51" />
+          <circle class="ak-prg" id="akring" cx="54" cy="54" r="46" stroke="url(#akg)" />
+        </svg>
+        <div class="ak-pct" id="akpct">0<small>%</small></div>
+      </div>
+      <p class="ak-t">Preparing your invitation</p>
+      <div class="ak-bar"><i id="akfill"></i></div>
+      <div class="ak-row">
+        <span id="akmsg">Preparing flowers &amp; music</span>
+        <span class="ak-steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+      </div>
+      <p class="ak-s" id="aksub">Tap anywhere to sprinkle petals</p>
+    </div>
+  </div>
+
+  <!-- Floating Language Switcher (EN / GU / HI) -->
+  <div class="lang-sw" id="langSwitcher">
+    <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose Language">
+      <span id="langCode">Choose Language</span>
+      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <ul class="lang-menu" id="langMenu" role="listbox" hidden>
+      <li class="lang-menu-head" role="presentation">Choose Language</li>
+      <li><button type="button" data-lang="en" role="option" aria-selected="true" class="active">English (EN)</button></li>
+      <li><button type="button" data-lang="gu" role="option" aria-selected="false">&#2711;&#2753;&#2716;&#2736;&#2750;&#2724;&#2752; (GU)</button></li>
+      <li><button type="button" data-lang="hi" role="option" aria-selected="false">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; (HI)</button></li>
+    </ul>
+  </div>
+
+  <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+
+  <!-- ===== Opening: Rose Gate Book ===== -->
+  <div id="scene" role="dialog" aria-label="Wedding invitation">
+    <div class="layer far" id="far"></div>
+    <div class="stage gate dwar" id="bw">
+      <div class="stagefloat">
+        <!-- Floor Floral Rangoli -->
+        <div class="dwar-rangoli" id="dwarRangoli" aria-hidden="true"></div>
+
+        <!-- Inner Glowing Backdrop (Door khulne par ye dikhega) -->
+        <div class="g-back">
+          <div class="glow"></div>
+          <div class="g-names">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ganesha" style="--gs:#b8925a" /></svg>
+            <b data-i18n="gateTitle">Shubh Vivah</b>
+            <small data-i18n="gateSub">You are invited</small>
+          </div>
+        </div>
+
+        <!-- 3D Opening Maroon Double Doors -->
+        <div class="dwar-doors">
+          <div class="door l">
+            <i class="dface">
+              <span class="d-art" data-side="l"></span>
+              <span class="knob"></span>
+            </i>
+          </div>
+          <div class="door r">
+            <i class="dface">
+              <span class="d-art" data-side="r"></span>
+              <span class="knob"></span>
+            </i>
+          </div>
+        </div>
+
+        <!-- Carved Golden Pillars, Top Pediment, Marigold Toran & Swinging Bells -->
+        <div class="dwar-frame" id="dwarFrame" aria-hidden="true"></div>
+
+        <!-- Left & Right Brass Mangal Kalash -->
+        <div class="dwar-kalash l" id="kalashL" aria-hidden="true"></div>
+        <div class="dwar-kalash r" id="kalashR" aria-hidden="true"></div>
+
+        <!-- Center Ornate Ganesha Medallion -->
+        <div class="gmedal">
+          <span class="gmedal-ring" aria-hidden="true"></span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ganesha" style="--gs:#8a1f3d" /></svg>
+        </div>
+
+        <button id="book" aria-label="Open the wedding door"></button>
+      </div>
+    </div>
+    <div class="layer near" id="near"></div>
+    <div class="tap"><span class="dot"></span><span data-i18n="gateTap">Tap the door to open</span></div>
+    <div class="loader" aria-live="polite"><i></i><span data-i18n="gateLoader">Loading &middot; please wait</span></div>
+  </div>
+
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <button id="music" aria-label="Play music" aria-pressed="false" hidden><span class="bars"><i></i><i></i><i></i></span></button>
+  <div class="arrow" id="arrow" aria-hidden="true"><span data-i18n="scrollLabel">Scroll</span><i></i><i></i></div>
+
+  <div class="ff back" id="ffBack" aria-hidden="true">
+    <div class="fl tl grow" data-v="a" style="--s:230px;--o:-62px"></div>
+    <div class="fl tr grow" data-v="c" style="--s:190px;--o:-56px"></div>
+    <div class="fl ml grow depth" data-v="e" style="--s:170px;--y:40%"></div>
+    <div class="fl mr grow depth" data-v="e" style="--s:160px;--y:58%"></div>
+    <div class="fl bl grow" data-v="d" style="--s:200px;--o:-60px"></div>
+    <div class="fl br grow" data-v="b" style="--s:230px;--o:-66px"></div>
+  </div>
+  <div class="ff front-l" id="ffFront" aria-hidden="true">
+    <div class="fl bl fg grow" data-v="a" style="--s:250px;--o:-150px"></div>
+    <div class="fl tr fg grow" data-v="b" style="--s:220px;--o:-140px"></div>
+    <div class="hang" id="ffTop" data-n="6"></div>
+  </div>
+
+  <main class="page">
+    <!-- FRONT PAGE -->
+    <header class="front in" id="front">
+      <div class="fphoto" aria-hidden="true"><img class="fbg" src="photos/p3.jpg" alt="" /><div class="fveil"></div></div>
+      <div class="frame"></div>
+      <div class="front-in">
+        <div class="medal fade" data-t="0.3"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ganesha" style="--gs:#b8925a" /></svg></div>
+        <div class="label fade" data-t="0.8" data-i18n="togetherLabel">Together with their families</div>
+        <h1 style="margin:0">
+          <span class="name" id="n1" data-text="Devansh" aria-label="Devansh"></span>
+          <span class="parents fade" id="p1" style="display:block" data-i18n="groomParents"><b>Son of</b>Shri Mahendrabhai Patel &amp; Smt. Bhavnaben Patel</span>
+          <span class="amp fade" id="amp">&amp;</span>
+          <span class="name" id="n2" data-text="Kavya" aria-label="Kavya"></span>
+          <span class="parents fade" id="p2" style="display:block" data-i18n="brideParents"><b>Daughter of</b>Shri Sureshbhai Desai &amp; Smt. Dakshaben Desai</span>
+        </h1>
+        <p class="invite fade" id="inv" data-i18n="inviteLine">joyfully invite you to bless the Shubh Lagna of</p>
+      </div>
+    </header>
+
+    <!-- SAVE THE DATE -->
+    <section class="blush in" id="date">
+      <div class="bgword" data-i18n="bgDate">Save the Date</div>
+      <div class="head rv"><span class="label" data-i18n="saveDateKicker">Save the date</span><h2 data-i18n="saveDateTitle">Let It Bloom</h2></div>
+      <div class="rbox bloombox rv" id="rbox">
+        <div class="bl-disc">
+          <div class="dcard">
+            <svg class="bg-g" viewBox="0 0 100 100" aria-hidden="true"><use href="#ganesha" style="--gs:#b8925a" /></svg>
+            <span class="wd" data-i18n="bloomWeekday">Sunday</span>
+            <span class="dd">14</span>
+            <span class="mo" data-i18n="bloomMonth">February</span>
+            <span class="yr">2027</span>
+            <span class="mu" data-i18n="bloomMuhurat">Hast Melap at 5:15 pm &middot; Laxmi Vilas</span>
+          </div>
+        </div>
+        <div class="bl-petals" id="blp"></div>
+        <div class="bl-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="57" /><circle class="prg" id="prg" cx="60" cy="60" r="57" /></svg></div>
+        <button class="rhit" id="rhit" aria-label="Press and hold the rose to reveal the wedding date"></button>
+        <svg class="hand" id="hand" viewBox="0 0 40 50" aria-hidden="true"><path d="M15 26V8.5a3 3 0 0 1 6 0V20a3 3 0 0 1 6 0v2a3 3 0 0 1 6 0v9c0 9-6 15-14 15-6 0-9-3-12-8l-4-7a3 3 0 0 1 5-3.2l3 4.2z" fill="#fff" stroke="#2d2422" stroke-width="1.7" stroke-linejoin="round" /></svg>
+      </div>
+      <div class="pulltip" id="pulltip" data-i18n="bloomHoldPrompt">Press &amp; hold the rose</div>
+      <div class="after" id="after">
+        <div class="cdline" aria-label="Countdown to the wedding">
+          <span><b id="cd-d">--</b><small data-i18n="cdDays">days</small></span><span class="sep">&middot;</span>
+          <span><b id="cd-h">--</b><small data-i18n="cdHours">hrs</small></span><span class="sep">&middot;</span>
+          <span><b id="cd-m">--</b><small data-i18n="cdMins">min</small></span><span class="sep">&middot;</span>
+          <span><b id="cd-s">--</b><small data-i18n="cdSecs">sec</small></span>
+        </div>
+        <a
+          class="btn ghost"
+          target="_blank"
+          rel="noopener"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Devansh+%26+Kavya+Shubh+Vivah&amp;dates=20270214T114500Z/20270214T170000Z&amp;location=Laxmi+Vilas+Heritage+Gardens,+Vadodara,+Gujarat"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+          <span data-i18n="addToCalendar">Add to calendar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FESTIVITIES STACK -->
+    <section class="in">
+      <div class="bgword" data-i18n="bgCelebrate">Celebrate</div>
+      <div class="head rv"><span class="label" data-i18n="festKicker">Swipe through the celebrations</span><h2 data-i18n="festTitle">Manglik Prasang</h2></div>
+      <div class="evsphere rv" id="evsphere" aria-roledescription="carousel" aria-label="Wedding functions, swipe to browse">
+        <article class="ev-card">
+          <img class="scene" src="Wedding_Ceremony_Images_WebP/01-ganesh-sthapana/background.webp" alt="" decoding="async" />
+          <div class="shade"></div>
+          <div class="ec">
+            <div class="ill"><img src="Wedding_Ceremony_Images_WebP/01-ganesh-sthapana/icon.webp" alt="Ganesh Sthapana" decoding="async" /></div>
+            <div class="ewhen" data-i18n="ev1When">Fri &middot; 12 Feb &middot; 9:30 am</div>
+            <h3 data-i18n="ev1Title">Ganesh Sthapana</h3>
+            <div class="place" data-i18n="ev1Place">Courtyard Chowk, Laxmi Vilas</div>
+            <div class="dressrow"><span class="swatch" style="background:#e9d7ad"></span><span><small data-i18n="dressCodeLabel">Dress code</small><b data-i18n="ev1Dress">Bandhani &amp; Kesariya</b></span></div>
+          </div>
+        </article>
+        <article class="ev-card">
+          <img class="scene" src="Wedding_Ceremony_Images_WebP/02-haldi-pithi/background.webp" alt="" decoding="async" />
+          <div class="shade"></div>
+          <div class="ec">
+            <div class="ill"><img src="Wedding_Ceremony_Images_WebP/02-haldi-pithi/icon.webp" alt="Haldi and Pithi" decoding="async" /></div>
+            <div class="ewhen" data-i18n="ev2When">Fri &middot; 12 Feb &middot; 3:30 pm</div>
+            <h3 data-i18n="ev2Title">Haldi &amp; Pithi</h3>
+            <div class="place" data-i18n="ev2Place">Champa Lawn, Laxmi Vilas</div>
+            <div class="dressrow"><span class="swatch" style="background:#f2c230"></span><span><small data-i18n="dressCodeLabel">Dress code</small><b data-i18n="ev2Dress">Haldi yellow &amp; floral white</b></span></div>
+          </div>
+        </article>
+        <article class="ev-card">
+          <img class="scene" src="Wedding_Ceremony_Images_WebP/03-mehendi-mameru/background.webp" alt="" decoding="async" />
+          <div class="shade"></div>
+          <div class="ec">
+            <div class="ill"><img src="Wedding_Ceremony_Images_WebP/03-mehendi-mameru/icon.webp" alt="Mehendi and Mameru" decoding="async" /></div>
+            <div class="ewhen" data-i18n="ev3When">Sat &middot; 13 Feb &middot; 11:30 am</div>
+            <h3 data-i18n="ev3Title">Mehendi &amp; Mameru</h3>
+            <div class="place" data-i18n="ev3Place">Darbar Veranda, Laxmi Vilas</div>
+            <div class="dressrow"><span class="swatch" style="background:linear-gradient(135deg,#2e7d54,#d83179)"></span><span><small data-i18n="dressCodeLabel">Dress code</small><b data-i18n="ev3Dress">Emerald green &amp; rani pink</b></span></div>
+          </div>
+        </article>
+        <article class="ev-card">
+          <img class="scene" src="Wedding_Ceremony_Images_WebP/04-sangeet-garba/background.webp" alt="" decoding="async" />
+          <div class="shade"></div>
+          <div class="ec">
+            <div class="ill"><img src="Wedding_Ceremony_Images_WebP/04-sangeet-garba/icon.webp" alt="Sangeet and Garba" decoding="async" /></div>
+            <div class="ewhen" data-i18n="ev4When">Sat &middot; 13 Feb &middot; 7:30 pm</div>
+            <h3 data-i18n="ev4Title">Sangeet &amp; Garba</h3>
+            <div class="place" data-i18n="ev4Place">Noor Bagh Pavilion, Vadodara</div>
+            <div class="dressrow"><span class="swatch" style="background:linear-gradient(135deg,#b48ad0,#e84393)"></span><span><small data-i18n="dressCodeLabel">Dress code</small><b data-i18n="ev4Dress">Chaniya choli &amp; kediya</b></span></div>
+          </div>
+        </article>
+        <article class="ev-card">
+          <img class="scene" src="Wedding_Ceremony_Images_WebP/05-jaan-varmala/background.webp" alt="" decoding="async" />
+          <div class="shade"></div>
+          <div class="ec">
+            <div class="ill"><img src="Wedding_Ceremony_Images_WebP/05-jaan-varmala/icon.webp" alt="Jaan and Varmala" decoding="async" /></div>
+            <div class="ewhen" data-i18n="ev5When">Sun &middot; 14 Feb &middot; 4:00 pm</div>
+            <h3 data-i18n="ev5Title">Jaan &amp; Varmala</h3>
+            <div class="place" data-i18n="ev5Place">Royal Gateway, Laxmi Vilas</div>
+            <div class="dressrow"><span class="swatch" style="background:#e07b39"></span><span><small data-i18n="dressCodeLabel">Dress code</small><b data-i18n="ev5Dress">Pastel safas &amp; heritage silk</b></span></div>
+          </div>
+        </article>
+        <article class="ev-card">
+          <img class="scene" src="Wedding_Ceremony_Images_WebP/06-hast-melap-fera/background.webp" alt="" decoding="async" />
+          <div class="shade"></div>
+          <div class="ec">
+            <div class="ill"><img src="Wedding_Ceremony_Images_WebP/06-hast-melap-fera/icon.webp" alt="Hast Melap and Fera" decoding="async" /></div>
+            <div class="ewhen" data-i18n="ev6When">Sun &middot; 14 Feb &middot; 5:15 pm</div>
+            <h3 data-i18n="ev6Title">Hast Melap &amp; Fera</h3>
+            <div class="place" data-i18n="ev6Place">Lotus Mandap, Laxmi Vilas</div>
+            <div class="dressrow"><span class="swatch" style="background:linear-gradient(135deg,#a3192f 50%,#d4a84b 50%)"></span><span><small data-i18n="dressCodeLabel">Dress code</small><b data-i18n="ev6Dress">Panetar &amp; gharcholu</b></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="pdots" id="evdots"></div>
+      <div class="swipe-hint rv">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5" /></svg>
+        <span data-i18n="swipeFunctions">Swipe to see every function</span>
+      </div>
+    </section>
+
+    <!-- PRE-WEDDING GALLERY -->
+    <section class="blush in">
+      <div class="bgword" data-i18n="bgMemories">Pre-Wedding</div>
+      <div class="head rv"><span class="label" data-i18n="storyKicker">Captured in Love</span><h2 data-i18n="storyTitle">Pre-Wedding</h2></div>
+      <div class="sphere rv" id="sphere" aria-roledescription="carousel" aria-label="Pre-wedding photos, swipe to browse">
+        <figure class="sp-item"><div class="sp-in"><img src="Couple_Timeline_WebP/p1.webp" alt="Golden Hour Glow" style="object-position:50% 50%" decoding="async" /></div><figcaption class="cap" data-i18n="cap1">Golden Hour Glow</figcaption></figure>
+        <figure class="sp-item"><div class="sp-in"><img src="Couple_Timeline_WebP/p2.webp" alt="Walks and Whispers" style="object-position:50% 50%" decoding="async" /></div><figcaption class="cap" data-i18n="cap2">Walks &amp; Whispers</figcaption></figure>
+        <figure class="sp-item"><div class="sp-in"><img src="Couple_Timeline_WebP/p3.webp" alt="Heart to Heart" style="object-position:50% 50%" decoding="async" /></div><figcaption class="cap" data-i18n="cap3">Heart to Heart</figcaption></figure>
+        <figure class="sp-item"><div class="sp-in"><img src="Couple_Timeline_WebP/p4.webp" alt="Stolen Glances" style="object-position:50% 50%" decoding="async" /></div><figcaption class="cap" data-i18n="cap4">Stolen Glances</figcaption></figure>
+        <figure class="sp-item"><div class="sp-in"><img src="Couple_Timeline_WebP/p5.webp" alt="Forever Begins" style="object-position:50% 50%" decoding="async" /></div><figcaption class="cap" data-i18n="cap5">Forever Begins</figcaption></figure>
+        <figure class="sp-item"><div class="sp-in"><img src="Couple_Timeline_WebP/p6.webp" alt="Two Souls, One Promise" style="object-position:50% 50%" decoding="async" /></div><figcaption class="cap" data-i18n="cap6">Two Souls, One Promise</figcaption></figure>
+      </div>
+      <div class="pdots" id="pdots"></div>
+      <div class="swipe-hint rv">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5" /></svg>
+        <span data-i18n="swipeMore">Swipe to see more</span>
+      </div>
+    </section>
+
+    <!-- GRAND RECEPTION / SWARUCHI BHOJAN -->
+    <section class="reception in">
+      <div class="bgword" data-i18n="bgReception">Reception</div>
+      <div class="rec-card rv">
+        <div class="sparks" id="sparks"></div>
+        <div class="head"><span class="label" data-i18n="recKicker">You are invited to the</span><h2 data-i18n="recTitle">Swaruchi Bhojan</h2></div>
+        <div class="rec">
+          <div class="ill"><img src="photos/thali.png" alt="Gujarati Wedding Thali" /></div>
+          <div class="big" data-i18n="recDate">Sunday, 14 February 2027</div>
+          <p data-i18n="recTime">8:30 pm onwards &middot; Feast &amp; Ashirwad</p>
+          <p data-i18n="recPlace">Royal Banquet, Laxmi Vilas Gardens</p>
+          <span class="chip" data-i18n="recDress">Dress code: traditional silk &amp; formals</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="in">
+      <div class="bgword" data-i18n="bgCity">Vadodara</div>
+      <div class="head rv"><span class="label" data-i18n="mapKicker">Where the celebrations unfold</span><h2 data-i18n="mapTitle">Shubh Lagna Sthal</h2></div>
+      <a class="map rv" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Laxmi+Vilas+Palace+Vadodara+Gujarat" target="_blank" rel="noopener" aria-label="Open the venue in Google Maps">
+        <img src="photos/palace.png" alt="Laxmi Vilas Heritage Gardens" />
+        <div class="map-tag"><b data-i18n="mapTagName">Laxmi Vilas Gardens</b><span data-i18n="mapTagSub">Tap to open in Maps</span></div>
+      </a>
+      <div class="vname rv" data-i18n="venueName">Laxmi Vilas Heritage Gardens</div>
+      <p class="addr rv" data-i18n="venueAddr">J.N. Marg, Moti Baug, Vadodara, Gujarat 390001</p>
+      <div class="actions rv">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Laxmi+Vilas+Palace+Vadodara+Gujarat" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-8-8 18-2-8z" /></svg>
+          <span data-i18n="getDirections">Get directions</span>
+        </a>
+        <button class="btn ghost" type="button" id="copy" data-i18n="copyAddr">Copy address</button>
+      </div>
+      <div class="copied" id="copied" aria-live="polite"></div>
+    </section>
+
+    <!-- RSVP + CLOSE -->
+    <section class="blush in" style="padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))">
+      <div class="bgword" data-i18n="bgForever">Forever</div>
+      <div class="head rv"><span class="label" data-i18n="rsvpKicker">Saharsh Pratyuttar</span><h2 data-i18n="rsvpTitle">We Look Forward to Welcoming You</h2></div>
+      <form class="rsvp rv" id="rsvp" hidden>
+        <label for="r-name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your name</label>
+        <input type="text" id="r-name" placeholder="Your full name" data-i18n-placeholder="rsvpPlaceholder" required />
+        <div class="two">
+          <button class="btn" type="submit" data-a="yes" data-i18n="rsvpYes">Joyfully Attending</button>
+          <button class="btn ghost" type="submit" data-a="no" data-i18n="rsvpNo">Unable to Attend</button>
+        </div>
+      </form>
+      <div class="thanks z" id="thanks" hidden></div>
+      <div class="bye rv">
+        <div class="fam" data-i18n="byeFamily">Snehadhin &middot; Patel &amp; Desai Parivar</div>
+        <div class="kids" data-i18n="byeKids">&ldquo;Chalo, Devansh bhaiya ke lagan me!&rdquo; &mdash; Aarohi, Vihaan &amp; Heer</div>
+      </div>
+    </section>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs id="fdefs">
+      <filter id="pshadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.3" flood-color="#5a2a20" flood-opacity=".28" /></filter>
+      <radialGradient id="hl" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5" /><stop offset=".6" stop-color="#fff" stop-opacity="0" /></radialGradient>
+      <linearGradient id="euc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3dccb" /><stop offset="1" stop-color="#8fa185" /></linearGradient>
+      <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9ba95" /><stop offset="1" stop-color="#5f7553" /></linearGradient>
+      <symbol id="ganesha" viewBox="0 0 100 100">
+        <g fill="none" stroke="var(--gs,#b8925a)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Ornate 3-Tier Mukut (Crown) -->
+          <circle cx="50" cy="8.5" r="2" fill="var(--gs,#b8925a)" stroke="none" />
+          <path d="M42 23 C42 16 46 12.5 50 10.5 C54 12.5 58 16 58 23" />
+          <path d="M43.5 18.5 Q50 16.5 56.5 18.5" stroke-width="1.8" />
+          <path d="M37 25.5 Q50 21.5 63 25.5" />
+          <!-- Forehead & Sacred Tilak -->
+          <path d="M38 28.5 C40 25 60 25 62 28.5" stroke-width="1.8" />
+          <path d="M46.5 31 Q50 32.8 53.5 31 M48 34 Q50 35.2 52 34" stroke-width="1.7" />
+          <circle cx="50" cy="28.8" r="1.3" fill="var(--gs,#b8925a)" stroke="none" />
+          <!-- Symmetrical Elephant Ears (Shurpakarna) -->
+          <path d="M38 29 C24 25 14 34 16 47 C18 57 26 60 34 53" />
+          <path d="M33 34 C25 33 21.5 40 23.5 47.5" stroke-width="1.6" opacity=".75" />
+          <path d="M62 29 C76 25 86 34 84 47 C82 57 74 60 66 53" />
+          <path d="M67 34 C75 33 78.5 40 76.5 47.5" stroke-width="1.6" opacity=".75" />
+          <!-- Gentle Smiling Eyes -->
+          <path d="M40.5 38.5 Q43.5 36.2 46.2 38.5" stroke-width="2" />
+          <path d="M53.8 38.5 Q56.5 36.2 59.5 38.5" stroke-width="2" />
+          <!-- Auspicious Left-Curved Trunk (Vamavarti) & Tusks -->
+          <path d="M45 42.5 C45 50 43.5 55.5 40 58" />
+          <path d="M55 42.5 C56.5 53 54 63.5 45.5 66.5 C39 68.5 34.5 64 36.5 59 C38 55.5 42.5 56.5 42.5 59.8" />
+          <path d="M38.5 48.5 Q35.5 50.5 34 52" stroke-width="2" />
+          <path d="M61.5 48.5 Q63.8 50 65 50.8" stroke-width="2" />
+          <!-- Round Belly (Lambodara) & Sacred Janeu -->
+          <path d="M35 54 C26 62 27 77 50 78 C73 77 74 62 65 54" />
+          <path d="M39 58 Q49 67.5 62 70.5" stroke-width="1.6" opacity=".8" />
+          <!-- Seated Lotus Posture (Padmasana) -->
+          <path d="M25 82.5 C36 78.5 64 78.5 75 82.5" />
+          <path d="M31 87.5 Q50 93.5 69 87.5" stroke-width="2" />
+          <path d="M41 83 Q50 88 59 83" stroke-width="1.6" opacity=".8" />
+        </g>
+      </symbol>
+      <symbol id="i-pujan" viewBox="0 0 64 64">
+        <path d="M22 36c-7 4-9 14-4 19h28c5-5 3-15-4-19z" fill="#e1a43a" stroke="#b5651d" stroke-width="1.3" />
+        <rect x="24" y="32" width="16" height="5" rx="1.5" fill="#c98028" />
+        <path d="M24 44h16" stroke="#8a1f3d" stroke-width="2" />
+        <circle cx="32" cy="24" r="7" fill="#9c5a2c" />
+        <g class="sw o-b"><path d="M32 30c-7-7-16-6-19-2M32 30c7-7 16-6 19-2" fill="none" stroke="#5f8a3a" stroke-width="3.5" stroke-linecap="round" /></g>
+        <circle cx="14" cy="54" r="3" fill="#c0392b" /><path class="flm" d="M14 51c-2-2-2-5 0-7 2 2 2 5 0 7z" fill="#f39c12" />
+        <circle cx="50" cy="54" r="3" fill="#c0392b" /><path class="flm" style="animation-delay:.4s" d="M50 51c-2-2-2-5 0-7 2 2 2 5 0 7z" fill="#f39c12" />
+      </symbol>
+      <symbol id="i-haldi" viewBox="0 0 64 64">
+        <path d="M14 38c0 11 8 16 18 16s18-5 18-16z" fill="#d98c2b" stroke="#9e5a16" stroke-width="1.4" />
+        <ellipse cx="32" cy="38" rx="18" ry="4" fill="#f5c63b" />
+        <path d="M18 37q14-8 28 0z" fill="#f1b41e" />
+        <path class="up" d="M26 30q2-5 0-9" stroke="#e67e22" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        <path class="up" style="animation-delay:.9s" d="M33 28q-2-5 0-10" stroke="#f1c40f" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        <path class="up" style="animation-delay:1.7s" d="M39 30q2-5 0-9" stroke="#e67e22" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        <g class="bob"><circle cx="24" cy="22" r="4" fill="#f39c12" /><circle cx="40" cy="22" r="4" fill="#f1c40f" /><circle cx="32" cy="18" r="4.5" fill="#e67e22" /></g>
+      </symbol>
+      <symbol id="i-mehendi" viewBox="0 0 64 64">
+        <path d="M22 52V28c0-3 4-3 4 0v-14c0-3 4.5-3 4.5 0v-3c0-3 4.5-3 4.5 0v3c0-3 4.5-3 4.5 0v14c0-3 4-3 4 0v14c0 9-5 14-11 14s-10.5-6-10.5-4z" fill="#f2cda8" stroke="#c48a5c" stroke-width="1.2" />
+        <circle class="draw" cx="32" cy="40" r="5" fill="none" stroke="#6d3316" stroke-width="1.3" />
+        <path class="draw" style="animation-delay:.5s" d="M26 48q6 4 12 0M26 22v-6M30.5 20v-7M35 20v-7M39.5 22v-5" fill="none" stroke="#6d3316" stroke-width="1.2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-ghat" viewBox="0 0 64 64">
+        <g class="rock">
+          <path d="M22 30c-8 4-10 14-4 20h28c6-6 4-16-4-20z" fill="#c97942" stroke="#8b4513" stroke-width="1.3" />
+          <rect x="24" y="25" width="16" height="5" rx="1.5" fill="#a85d2e" />
+          <path d="M22 39h20" stroke="#f1c40f" stroke-width="2.5" />
+          <circle cx="32" cy="18" r="6" fill="#7b4122" />
+          <path d="M32 23c-7-5-14-4-17-1M32 23c7-5 14-4 17-1" fill="none" stroke="#4d7a32" stroke-width="3" stroke-linecap="round" />
+        </g>
+        <path d="M16 54h32" stroke="#b8925a" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-sangeet" viewBox="0 0 64 64">
+        <g class="clinkL"><line x1="16" y1="50" x2="40" y2="18" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round" /><line x1="20" y1="45" x2="36" y2="23" stroke="#f1c40f" stroke-width="1.4" stroke-dasharray="3 3" /><circle cx="16" cy="50" r="3" fill="#f1c40f" /></g>
+        <g class="clinkR"><line x1="48" y1="50" x2="24" y2="18" stroke="#8e44ad" stroke-width="4.5" stroke-linecap="round" /><line x1="44" y1="45" x2="28" y2="23" stroke="#f1c40f" stroke-width="1.4" stroke-dasharray="3 3" /><circle cx="48" cy="50" r="3" fill="#f1c40f" /></g>
+        <path class="star" d="M32 6l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#f1c40f" />
+      </symbol>
+      <symbol id="i-mandap" viewBox="0 0 64 64">
+        <path d="M14 24h36M14 24q9 7 18 0t18 0" fill="#f7e3c6" stroke="#b8925a" stroke-width="1.6" />
+        <path d="M18 24v32M46 24v32" stroke="#b8925a" stroke-width="3" stroke-linecap="round" />
+        <g class="sw o-t"><path d="M18 25v14" stroke="#f39c12" stroke-width="2" stroke-dasharray="2 1.4" /><circle cx="18" cy="40" r="1.8" fill="#c0392b" /></g>
+        <g class="sw o-t" style="animation-delay:.6s"><path d="M46 25v14" stroke="#f39c12" stroke-width="2" stroke-dasharray="2 1.4" /><circle cx="46" cy="40" r="1.8" fill="#c0392b" /></g>
+        <path d="M24 56h16l-3-5H27z" fill="#8a5a2b" />
+        <path class="flm" d="M32 52c-5-3-6-9-2-14 1 4 3 5 4 3 3 4 3 9-2 11z" fill="#f39c12" />
+        <path class="flm" style="animation-delay:.3s" d="M32 52c-2-2-3-5-1-8 2 2 3 5 1 8z" fill="#f7dc6f" />
+      </symbol>
+      <!-- Realistic 3D Brass Gujarati Thali Gradients -->
+      <linearGradient id="th-rim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff4c4" />
+        <stop offset=".24" stop-color="#d79b36" />
+        <stop offset=".5" stop-color="#fff0b3" />
+        <stop offset=".78" stop-color="#9e6215" />
+        <stop offset="1" stop-color="#5c3407" />
+      </linearGradient>
+      <radialGradient id="th-base" cx="42%" cy="35%" r="65%">
+        <stop offset="0" stop-color="#f7d682" />
+        <stop offset=".45" stop-color="#c48629" />
+        <stop offset=".82" stop-color="#875110" />
+        <stop offset="1" stop-color="#4e2a06" />
+      </radialGradient>
+      <linearGradient id="th-bowl" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#5e360a" />
+        <stop offset=".28" stop-color="#f3d27d" />
+        <stop offset=".55" stop-color="#b97b22" />
+        <stop offset=".85" stop-color="#ffe7a6" />
+        <stop offset="1" stop-color="#4d2906" />
+      </linearGradient>
+      <radialGradient id="th-dal" cx="42%" cy="38%" r="65%">
+        <stop offset="0" stop-color="#f6a82b" />
+        <stop offset=".65" stop-color="#d87514" />
+        <stop offset="1" stop-color="#9b4308" />
+      </radialGradient>
+      <radialGradient id="th-shaak" cx="45%" cy="38%" r="65%">
+        <stop offset="0" stop-color="#d64a1c" />
+        <stop offset=".65" stop-color="#9c240c" />
+        <stop offset="1" stop-color="#5e1005" />
+      </radialGradient>
+      <radialGradient id="th-raita" cx="45%" cy="38%" r="65%">
+        <stop offset="0" stop-color="#fffdf7" />
+        <stop offset=".7" stop-color="#efe3ca" />
+        <stop offset="1" stop-color="#cbb896" />
+      </radialGradient>
+      <radialGradient id="th-puri" cx="38%" cy="32%" r="68%">
+        <stop offset="0" stop-color="#fbd282" />
+        <stop offset=".48" stop-color="#e59e3c" />
+        <stop offset=".85" stop-color="#bc6a1c" />
+        <stop offset="1" stop-color="#87420d" />
+      </radialGradient>
+      <radialGradient id="th-laddu" cx="35%" cy="30%" r="68%">
+        <stop offset="0" stop-color="#ffcf4d" />
+        <stop offset=".55" stop-color="#e68f17" />
+        <stop offset="1" stop-color="#994b07" />
+      </radialGradient>
+      <radialGradient id="th-rice" cx="42%" cy="32%" r="68%">
+        <stop offset="0" stop-color="#fffdf8" />
+        <stop offset=".65" stop-color="#f1e4c9" />
+        <stop offset="1" stop-color="#ccb893" />
+      </radialGradient>
+
+      <symbol id="i-cheers" viewBox="0 0 160 110">
+        <!-- Soft Contact Shadow -->
+        <ellipse cx="80" cy="68" rx="69" ry="34" fill="#2c0510" opacity=".48" />
+        <!-- Brass Thali Outer 3D Wall & Shiny Rim -->
+        <ellipse cx="80" cy="61" rx="68" ry="34.5" fill="#6b3d0a" stroke="#3f2004" stroke-width="1" />
+        <ellipse cx="80" cy="57" rx="68" ry="34" fill="url(#th-rim)" stroke="#ffe9a8" stroke-width=".9" />
+        <ellipse cx="80" cy="57.5" rx="63" ry="30.5" fill="#5e3307" opacity=".55" />
+        <ellipse cx="80" cy="58" rx="61.5" ry="29.5" fill="url(#th-base)" />
+        <!-- Metallic Inner Specular Highlight -->
+        <path d="M26 52 A55 25 0 0 1 134 52" fill="none" stroke="#fff3c4" stroke-width="1.2" opacity=".45" />
+
+        <!-- Katori 2 (Center-Top): Spiced Red Masala Shaak -->
+        <ellipse cx="80" cy="43" rx="16.5" ry="7.2" fill="#3a1904" opacity=".45" />
+        <path d="M64 31 C64 42 71 45.5 80 45.5 C89 45.5 96 42 96 31 Z" fill="url(#th-bowl)" stroke="#4f2b06" stroke-width=".7" />
+        <ellipse cx="80" cy="31" rx="16" ry="7.4" fill="url(#th-rim)" stroke="#5c3307" stroke-width=".6" />
+        <ellipse cx="80" cy="31.5" rx="14.2" ry="6.1" fill="url(#th-shaak)" />
+        <g fill="#731607" opacity=".7">
+          <ellipse cx="74" cy="31" rx="2.6" ry="1.4" /><ellipse cx="85" cy="32.5" rx="2.8" ry="1.5" /><ellipse cx="79" cy="34" rx="2.4" ry="1.2" />
+        </g>
+        <g fill="#e87425" opacity=".75">
+          <circle cx="77" cy="29.5" r="1.1" /><circle cx="84" cy="30" r="1.2" /><circle cx="73" cy="33" r="1" />
+        </g>
+        <!-- Coriander sprig -->
+        <path d="M78 30.5 Q80 28 82.5 30 Q80.5 32.5 78 30.5 Z" fill="#4f942a" />
+
+        <!-- Katori 1 (Left): Dal / Kadhi -->
+        <ellipse cx="48" cy="50" rx="16.5" ry="7.2" fill="#3a1904" opacity=".45" />
+        <path d="M32 38 C32 49 39 52.5 48 52.5 C57 52.5 64 49 64 38 Z" fill="url(#th-bowl)" stroke="#4f2b06" stroke-width=".7" />
+        <ellipse cx="48" cy="38" rx="16" ry="7.4" fill="url(#th-rim)" stroke="#5c3307" stroke-width=".6" />
+        <ellipse cx="48" cy="38.5" rx="14.2" ry="6.1" fill="url(#th-dal)" />
+        <g fill="#a83e0a" opacity=".6">
+          <circle cx="42" cy="38" r="1" /><circle cx="54" cy="39.5" r="1.1" /><circle cx="46" cy="41" r=".9" />
+        </g>
+        <path d="M46 37.5 Q48.5 35 51 37.5 Q48.5 39.8 46 37.5 Z" fill="#4f942a" />
+
+        <!-- Katori 3 (Right): Creamy Shrikhand / Raita -->
+        <ellipse cx="112" cy="50" rx="16.5" ry="7.2" fill="#3a1904" opacity=".45" />
+        <path d="M96 38 C96 49 103 52.5 112 52.5 C121 52.5 128 49 128 38 Z" fill="url(#th-bowl)" stroke="#4f2b06" stroke-width=".7" />
+        <ellipse cx="112" cy="38" rx="16" ry="7.4" fill="url(#th-rim)" stroke="#5c3307" stroke-width=".6" />
+        <ellipse cx="112" cy="38.5" rx="14.2" ry="6.1" fill="url(#th-raita)" />
+        <g fill="#c93616" opacity=".85">
+          <circle cx="107" cy="38" r=".9" /><circle cx="116" cy="39.5" r=".9" /><circle cx="112" cy="41" r=".8" />
+        </g>
+        <path d="M110 37.5 Q112.5 35.5 115 37.8 Q112.5 39.5 110 37.5 Z" fill="#529a2c" />
+
+        <!-- Spicy Red Achar / Pickle (Far Right) -->
+        <ellipse cx="131" cy="57.5" rx="7.5" ry="4" fill="#3a1205" opacity=".45" />
+        <path d="M124 56 Q127 50 132 51 Q137 52 137 56.5 Q131 60 124 56 Z" fill="#8f1b10" stroke="#520a04" stroke-width=".5" />
+        <circle cx="129" cy="54" r="1.4" fill="#c93b1a" /><circle cx="133.5" cy="55" r="1.2" fill="#e67e22" />
+
+        <!-- Golden Motichoor Laddu (Center) -->
+        <ellipse cx="83" cy="61.5" rx="9" ry="3.8" fill="#3b1704" opacity=".48" />
+        <circle cx="83" cy="53" r="8.6" fill="url(#th-laddu)" stroke="#8c4406" stroke-width=".5" />
+        <g fill="#ffe184" opacity=".65">
+          <circle cx="80" cy="50" r="1" /><circle cx="85" cy="49.5" r=".9" /><circle cx="82.5" cy="53.5" r="1.1" />
+          <circle cx="87" cy="54" r=".9" /><circle cx="79" cy="55" r=".9" /><circle cx="84.5" cy="57" r=".8" />
+        </g>
+
+        <!-- Back Puffed Golden Puri (Front-Left) -->
+        <ellipse cx="55" cy="68.5" rx="22" ry="11.5" fill="#3b1704" opacity=".45" />
+        <ellipse cx="54" cy="64.5" rx="21" ry="12" fill="url(#th-puri)" stroke="#9e5313" stroke-width=".7" />
+        <ellipse cx="49" cy="60" rx="10" ry="4.5" fill="#ffe2a1" opacity=".28" />
+        <g fill="#a35212" opacity=".32">
+          <ellipse cx="44" cy="66" rx="2.8" ry="1.4" /><ellipse cx="60" cy="61" rx="2.5" ry="1.3" />
+        </g>
+
+        <!-- Front Puffed Golden Puri (Overlapping) -->
+        <ellipse cx="75" cy="76.5" rx="22.5" ry="12" fill="#3b1704" opacity=".5" />
+        <ellipse cx="74" cy="72" rx="21.5" ry="12.5" fill="url(#th-puri)" stroke="#9e5313" stroke-width=".7" />
+        <ellipse cx="69" cy="67" rx="11" ry="5" fill="#ffe4a8" opacity=".3" />
+        <g fill="#a35212" opacity=".32">
+          <ellipse cx="65" cy="75" rx="3" ry="1.4" /><ellipse cx="83" cy="71" rx="2.6" ry="1.3" /><ellipse cx="75" cy="66" rx="2.2" ry="1.1" />
+        </g>
+
+        <!-- White Pulao / Rice Mound (Front-Right) -->
+        <ellipse cx="114" cy="74" rx="18.5" ry="8.5" fill="#3b1704" opacity=".46" />
+        <path d="M97 70 C97 60 105 56 114 56 C123 56 131 60 131 70 C131 76 123 79 114 79 C105 79 97 76 97 70 Z" fill="url(#th-rice)" stroke="#bba47c" stroke-width=".6" />
+        <!-- Fluffy rice grain highlights -->
+        <g fill="#ffffff" opacity=".75">
+          <ellipse cx="106" cy="65" rx="2" ry="1" transform="rotate(-20 106 65)" />
+          <ellipse cx="121" cy="67" rx="2" ry="1" transform="rotate(18 121 67)" />
+          <ellipse cx="111" cy="72" rx="2.2" ry="1" transform="rotate(-10 111 72)" />
+          <ellipse cx="119" cy="73" rx="2" ry="1" transform="rotate(15 119 73)" />
+        </g>
+        <!-- Pomegranate seeds & Coriander garnish on Rice -->
+        <circle cx="110" cy="62.5" r="1.6" fill="#c91834" />
+        <circle cx="118.5" cy="63.5" r="1.6" fill="#c91834" />
+        <circle cx="114.5" cy="60" r="1.4" fill="#e02442" />
+        <path d="M111.5 64 Q114.5 61 117 64.5 Q114 66.8 111.5 64 Z" fill="#438c22" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
